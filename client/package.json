@@ -1,0 +1,36 @@
+{
+  "name": "@hyperrr/google-auth",
+  "version": "0.1.0",
+  "description": "Hyperrr TypeScript Client Extension Plugin for Google OAuth & OpenID Connect",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@hyperrr/sdk": "^0.1.0"
+  },
+  "devDependencies": {
+    "@hyperrr/sdk": "file:../../../packages/sdk",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3"
+  }
+}
